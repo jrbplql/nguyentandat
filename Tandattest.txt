@@ -1,0 +1,37 @@
+local player = game.Players.LocalPlayer
+local character = player.Character or player.CharacterAdded:Wait()
+
+-- Tạo ScreenGui
+local gui = Instance.new("ScreenGui")
+gui.Name = "TeleportGui"
+gui.ResetOnSpawn = false
+gui.Parent = player:WaitForChild("PlayerGui")
+
+-- Hàm tạo nút
+local function createButton(name, color, pos, teleportPos)
+    local button = Instance.new("TextButton")
+    button.Name = name .. "Button"
+    button.Size = UDim2.new(0, 70, 0, 30)
+    button.Position = pos
+    button.BackgroundColor3 = color
+    button.BorderSizePixel = 0
+    button.Font = Enum.Font.FredokaOne
+    button.Text = name
+    button.TextColor3 = Color3.new(1,1,1)
+    button.TextScaled = true
+    button.Parent = gui
+
+    button.MouseButton1Click:Connect(function()
+        if character and character:FindFirstChild("HumanoidRootPart") then
+            character.HumanoidRootPart.CFrame = CFrame.new(teleportPos)
+        end
+    end)
+end
+
+-- Vị trí cần teleport (bạn có thể thay bằng vị trí thật trong game)
+local gearPos = Vector3.new(-284.41452, 2.76619363, -32.9778976, 0, 0, 1, 0, 1, -0, -1, 0, 0)
+local petPos = Vector3.new(-285.41452, 2.76619363, 4.62210417, 0, 0, 1, 0, 1, -0, -1, 0, 0)
+
+-- Tạo các nút
+createButton("GEAR", Color3.fromRGB(0, 200, 100), UDim2.new(0.35, -130, 0.9, 0), gearPos)
+createButton("PET", Color3.fromRGB(255, 215, 0), UDim2.new(0.65, 65, 0.9, 0), petPos)
